@@ -1,0 +1,78 @@
+QA output created by 1483
+
+=== pmcd ===
+
+=== pmfind ===
+
+=== pmie ===
+
+=== pmie_check ===
+
+=== pmie_daily ===
+
+=== pmie_farm ===
+
+=== pmie_farm_check ===
+
+=== pmlogger ===
+
+=== pmlogger_check ===
+
+=== pmlogger_daily ===
+
+=== pmlogger_farm ===
+
+=== pmlogger_farm_check ===
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]: Terminated                 _egrep -r "^($pat|#!#$pat)" $CONTROLFILE $CONTROLDIR | sed -e 's/|/ /' | while read ctl_file host primary socks dir args; do
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:     case "$host" in
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         \#!#*)
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:             _do_dir_and_args
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         ;;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         \#*)
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         ;;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         *)
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:             _do_dir_and_args
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         ;;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:     esac; ctl_line="$host $primary $socks $dir $args"; ctl_host=`echo "$ctl_line" | sed -e 's/[         ].*//'`; if echo "$_host" | grep '^[a-zA-Z0-9][a-zA-Z0-9.-]*$' > /dev/null; then
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         if [ "$ctl_host" = "$_host" -o "$ctl_host" = "#!#$_host" ]; then
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:             :;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         else
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:             if [ "$_host" = "$LOCALHOST" ]; then
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                 if [ "$ctl_host" = "LOCALHOSTNAME" -o "$ctl_host" = "#!#LOCALHOSTNAME" ]; then
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                     :;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                 else
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                     continue;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                 fi;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:             else
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                 continue;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:             fi;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         fi;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:     else
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         if echo "$ctl_host" | grep -E "^($pat|#!#$pat)" > /dev/null; then
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:             ok=false; case "$ctl_host" in
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                 \#!\#*)
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                     ok=true
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                 ;;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                 \#*)
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                 ;;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                 *)
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                     ok=true
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                 ;;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:             esac; $ok || continue;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         else
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:             continue;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         fi;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:     fi; ctl_line=`echo "$ctl_line" | _expand_control | sed -e 's/^#!#//'`; check=`echo "$ctl_line" | wc -w | sed -e 's/ //g'`; if [ "$check" -lt 4 ]; then
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         _warning "$ctl_file: insufficient fields in control line for host "`echo "$ctl_line" | sed -e 's/ .*//'`; continue;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:     fi; primary=`echo "$ctl_line" | $PCP_AWK_PROG '{ print $2 }'`; if [ "$primary" = y ]; then
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         touch $tmp/primary_seen; if $EXPLICIT_CLASS || [ "$ACTION" = status ]; then
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:             :;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         else
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:             if [ "$ACTION" != "check" ]; then
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:                 _warning "$ctl_file: cannot $ACTION the primary ${IAM} from $prog";
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:             fi; continue;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:         fi;
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]:     fi; echo "$ctl_file" "$ctl_line";
+Dec 05 02:20:10 fe28235db8a0 pmlogctl[1182462]: done > $tmp/tmp
+
+=== pmproxy ===
