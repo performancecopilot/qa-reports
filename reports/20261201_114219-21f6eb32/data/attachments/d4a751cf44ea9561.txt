@@ -1,0 +1,40 @@
+QA output created by 1662
+PING
+PONG
+=== std out ===
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: PCP_BINADM_DIR/pmproxy -Ddev0,discovery -f -t -A -c CONFFILE -U USERNAME -T 10sec -l LOGFILE -r KEYSPORT -p PROXYPORT -s PROXYSOCK
+Invalid read of size 8
+at 0x4893EF5: key_map_publish_callback (schema.c:114)
+Address 0x579ce28 is 8 bytes inside a block of size 16 free'd
+at 0x484417B: free (vg_replace_malloc.c:872)
+by 0x48A660D: keyMapsClose (maps.c:156)
+by 0x11B80F: pmseries_servlet_close (series.c:1049)
+by 0x1182BD: close_http_module (http.c:1507)
+by 0x1128E1: close_proxy (server.c:913)
+by 0x1128E1: shutdown_ports (server.c:994)
+by 0x1122E4: Shutdown (pmproxy.c:310)
+by 0x111D55: main (pmproxy.c:477)
+Block was alloc'd at
+at 0x48417B4: malloc (vg_replace_malloc.c:381)
+by 0x48A64E9: keyMapsInit (maps.c:128)
+by 0x489BC9D: pmSeriesSetup (schema.c:1734)
+by 0x118195: register_servlet (http.c:1424)
+by 0x118195: setup_http_module (http.c:1487)
+by 0x11257B: setup_proxy (server.c:1047)
+by 0x4E3ECBD: ??? (in /usr/lib/x86_64-linux-gnu/libuv.so.1.0.0)
+by 0x4E4299E: uv_run (in /usr/lib/x86_64-linux-gnu/libuv.so.1.0.0)
+by 0x1124D5: main_loop (server.c:1106)
+by 0x111D49: main (pmproxy.c:473)
+{
+   <insert_a_suppression_name_here>
+   Memcheck:Addr8
+   fun:key_map_publish_callback
+}
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: N errors from N contexts ...
+[triaged]
